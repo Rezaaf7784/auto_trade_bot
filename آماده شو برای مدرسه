@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>بازی آماده‌سازی مدرسه — نمونه اولیه</title>
+<style>
+  :root{
+    --bg:#f6fbff;
+    --card:#fff;
+    --accent:#ff8a65;
+    --accent-dark:#e56f42;
+    --text:#233;
+    --muted:#6b6b6b;
+    --star:#ffd54a;
+    --success:#4caf50;
+    --wrong:#f44336;
+    font-family: 'Tahoma','Vazir','Segoe UI',sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    background:linear-gradient(180deg,#dff6ff 0%,var(--bg) 60%);
+    color:var(--text);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+  }
+  .app{
+    width:100%;
+    max-width:960px;
+    background:var(--card);
+    border-radius:18px;
+    box-shadow:0 10px 30px rgba(30,60,90,0.12);
+    overflow:hidden;
+    padding:18px;
+  }
+  header{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:12px;
+  }
+  .title{
+    display:flex; gap:12px; align-items:center;
+  }
+  .logo{
+    width:56px;height:56px;border-radius:12px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));
+    display:flex;align-items:center;justify-content:center;color:#fff;
+    font-weight:700;font-size:20px;
+    box-shadow:0 6px 18px rgba(229,111,66,0.28);
+  }
+  h1{margin:0;font-size:18px}
+  .subtitle{font-size:13px;color:var(--muted)}
+  .progress{
+    display:flex;align-items:center;gap:10px;
+  }
+  .stars{display:flex;gap:6px;align-items:center}
+  .star{width:30px;height:30px;border-radius:6px;background:#fff;border:2px dashed #ffe9b3;display:flex;align-items:center;justify-content:center;font-size:14px}
+  .controls{display:flex;gap:8px;align-items:center}
+  button{
+    background:var(--accent);
+    color:white;border:0;padding:8px 12px;border-radius:10px;
+    font-weight:600;cursor:pointer;
+    box-shadow:0 6px 14px rgba(229,111,66,0.18);
+  }
+  button.ghost{background:transparent;color:var(--accent);box-shadow:none;border:2px solid rgba(229,111,66,0.12)}
+  main{display:flex;gap:18px}
+  .left{flex:1;min-height:320px;background:linear-gradient(180deg,#fff 0%, #fbfbff 100%);border-radius:12px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+  .image{
+    width:220px;height:160px;border-radius:12px;background:linear-gradient(135deg,#fff,#f7fbff);
+    display:flex;align-items:center;justify-content:center;font-size:84px;box-shadow:0 6px 20px rgba(40,90,140,0.06);
+  }
+  .prompt{font-size:20px;color:var(--text);font-weight:700}
+  .hint{font-size:13px;color:var(--muted)}
+  .right{width:360px;min-height:320px;padding:16px;border-radius:12px;background:linear-gradient(180deg,#ffffff,#fffdf7);display:flex;flex-direction:column;gap:12px;align-items:stretch}
+  .letter-grid{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:6px}
+  .letter-box{
+    width:46px;height:56px;border-radius:8px;background:#fff;border:2px solid #eee;
+    display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;direction:ltr;
+    box-shadow:0 6px 12px rgba(0,0,0,0.03);
+  }
+  .letter-box.active{border-color:var(--accent);background:linear-gradient(180deg,#fff7f5,#fff)}
+  .virtual-input{opacity:0;position:absolute;pointer-events:none}
+  .controls-row{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:6px}
+  .feedback{height:36px;display:flex;align-items:center;gap:8px;color:var(--muted);font-weight:600}
+  .feedback.success{color:var(--success)}
+  .feedback.wrong{color:var(--wrong)}
+  .nav{display:flex;gap:8px;justify-content:center;margin-top:6px}
+  .section-list{display:flex;flex-direction:column;gap:6px;max-height:240px;overflow:auto;padding-right:6px}
+  .section-item{display:flex;align-items:center;gap:10px;padding:8px;border-radius:10px;background:#fff;border:1px solid #f0f4f8}
+  .section-item.active{box-shadow:0 8px 20px rgba(15,60,110,0.06);border:2px solid rgba(74,144,226,0.12)}
+  footer{margin-top:12px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+  .badge{background:linear-gradient(90deg,var(--accent),var(--accent-dark));color:#fff;padding:6px 10px;border-radius:12px;font-weight:700}
+  /* responsive */
+  @media (max-width:880px){
+    main{flex-direction:column}
+    .right{width:100%}
+  }
+</style>
+</head>
+<body>
+<div class="app" role="application" aria-label="بازی آماده‌سازی مدرسه — نمونه">
+  <header>
+    <div class="title">
+      <div class="logo">آموز</div>
+      <div>
+        <h1>آماده شو برای مدرسه — نمونه</h1>
+        <div class="subtitle">بخش آموزشی و آزمایشی — نسخهٔ اولیه</div>
+      </div>
+    </div>
+    <div class="progress">
+      <div class="stars" aria-hidden="true">
+        <div id="star1" class="star">☆</div>
+        <div id="star2" class="star">☆</div>
+        <div id="star3" class="star">☆</div>
+      </div>
+      <div class="controls">
+        <button id="showMap" class="ghost">نقشه مراحل</button>
+        <button id="resetBtn">بازنشانی</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="left" aria-live="polite">
+      <div class="image" id="stageImage" aria-hidden="true">🍎</div>
+      <div class="prompt" id="promptText">این سیب چه رنگی داره؟</div>
+      <div class="hint" id="stageHint">حروف را در مربع‌ها بنویس و سپس بررسی کن.</div>
+    </section>
+
+    <aside class="right">
+      <div style="display:flex;gap:8px;align-items:center;justify-content:space-between">
+        <strong id="sectionTitle">بخش: شناخت رنگ</strong>
+        <div id="stageCount" class="subtitle">مرحله 1 از 5</div>
+      </div>
+
+      <div id="letterGrid" class="letter-grid" aria-hidden="false"></div>
+
+      <!-- hidden real input to capture Persian typing -->
+      <input id="realInput" class="virtual-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+
+      <div class="controls-row">
+        <div id="feedback" class="feedback">پاسخ را وارد کن و بررسی را بزن.</div>
+        <div style="display:flex;gap:6px">
+          <button id="checkBtn">بررسی</button>
+          <button id="hintBtn" class="ghost">راهنما</button>
+        </div>
+      </div>
+
+      <div class="nav">
+        <button id="prevStage" class="ghost">قبلی</button>
+        <button id="nextStage">بعدی</button>
+      </div>
+
+      <div style="margin-top:8px">
+        <div class="subtitle">بخش‌ها</div>
+        <div id="sections" class="section-list" aria-hidden="false"></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <div class="subtitle">نسخهٔ نمایشی — قابل توسعه</div>
+    <div class="badge" id="totalStars">ستاره‌ها: 0</div>
+  </footer>
+</div>
+
+<script>
+/*
+  نسخهٔ نمونهٔ بازی — اجرای سمت کاربر
+  ویژگی‌ها:
+  - داده‌ها (16 بخش × 5 مرحله) به صورت آرایه‌ها
+  - مربع‌های حروف (ورودی کاربر در جعبه‌ها)
+  - بررسی پاسخ: تا درست نشه مرحله بعد باز نمی‌شه
+  - ستاره و نمایش بازخورد
+  - پشتیبانی پایه برای فارسی (RTL)
+*/
+
+// ---------- دادهٔ بازی (نمونه، می‌تونی گسترشش بدی) ----------
+const DATA = [
+  { id:1, title:'شناخت رنگ', items:[
+    {emoji:'🍎', prompt:'این سیب چه رنگی داره؟', answer:'قرمز'},
+    {emoji:'🌊', prompt:'دریا چه رنگیه؟', answer:'آبی'},
+    {emoji:'☀️', prompt:'این خورشید چه رنگیه؟', answer:'زرد'},
+    {emoji:'🌿', prompt:'رنگ برگ چیه؟', answer:'سبز'},
+    {emoji:'🍊', prompt:'پرتقال چه رنگیه؟', answer:'نارنجی'}
+  ]},
+  { id:2, title:'وسایل آشپزخانه', items:[
+    {emoji:'🥄', prompt:'با این وسیله سوپ می‌خوریم، اسمش چیه؟', answer:'قاشق'},
+    {emoji:'🔪', prompt:'با این میوه را قاچ می‌کنند، اسمش چیه؟', answer:'چاقو'},
+    {emoji:'🍽️', prompt:'غذا را داخل چی می‌ریزیم؟', answer:'بشقاب'},
+    {emoji:'🥛', prompt:'با چی آب می‌نوشیم؟', answer:'لیوان'},
+    {emoji:'🍲', prompt:'غذا را داخل چی می‌پزند؟', answer:'قابلمه'}
+  ]},
+  { id:3, title:'اشیای اتاق', items:[
+    {emoji:'🛏️', prompt:'روی چی می‌خوابی؟', answer:'تخت'},
+    {emoji:'🛋️', prompt:'کدوم وسیله برای نشستن هست؟', answer:'مبل'},
+    {emoji:'🪑', prompt:'روی چی نقاشی می‌کشی؟', answer:'میز'},
+    {emoji:'🛌', prompt:'این برای خوابیدنه، اسمش چیه؟', answer:'پتو'},
+    {emoji:'🪟', prompt:'با چی اتاق روشن میشه؟', answer:'چراغ'} // مثال
+  ]},
+  { id:4, title:'میوه‌ها', items:[
+    {emoji:'🍎', prompt:'اسم این میوه چیست؟', answer:'سیب'},
+    {emoji:'🍌', prompt:'اسم این میوه چیست؟', answer:'موز'},
+    {emoji:'🍊', prompt:'اسم این میوه چیست؟', answer:'پرتقال'},
+    {emoji:'🍉', prompt:'اسم این میوه چیست؟', answer:'هندوانه'},
+    {emoji:'🍇', prompt:'اسم این میوه چیست؟', answer:'انگور'}
+  ]},
+  { id:5, title:'وسایل نقلیه', items:[
+    {emoji:'🚗', prompt:'این وسیله چیست؟', answer:'ماشین'},
+    {emoji:'🚴‍♂️', prompt:'این وسیله چیست؟', answer:'دوچرخه'},
+    {emoji:'🚌', prompt:'این وسیله چیست؟', answer:'اتوبوس'},
+    {emoji:'✈️', prompt:'این وسیله چیست؟', answer:'هواپیما'},
+    {emoji:'🚢', prompt:'این وسیله چیست؟', answer:'کشتی'}
+  ]},
+  { id:6, title:'تمایز اشکال', items:[
+    {emoji:'🔴🔴🔴🔵', prompt:'کدام شکل با بقیه فرق دارد؟ (نام شی را بگید)', answer:'آبی'},
+    {emoji:'🔷🔷🔷🔶', prompt:'کدام فرق دارد؟', answer:'نارنجی'},
+    {emoji:'🔺🔺🔺⚪', prompt:'کدام متفاوت است؟', answer:'سفید'},
+    {emoji:'🟢🟢🟢🔴', prompt:'کدام متفاوت است؟', answer:'قرمز'},
+    {emoji:'🐱🐱🐱🐶', prompt:'کدام با بقیه فرق دارد؟', answer:'سگ'}
+  ]},
+  { id:7, title:'تمایز سایز', items:[
+    {emoji:'⚪⚪⚪⚫', prompt:'کدام اندازه متفاوت است؟ (رنگ یا اندازه را بگو)', answer:'کوچک'},
+    {emoji:'⬛⬛⬛⬜', prompt:'کدام متفاوت است؟', answer:'سفید'},
+    {emoji:'🔵🔵🔵🔴', prompt:'کدام متفاوت است؟', answer:'قرمز'},
+    {emoji:'🟢🟢🟢🟡', prompt:'کدام متفاوت است؟', answer:'زرد'},
+    {emoji:'⭐️⭐️⭐️✨', prompt:'کدام متفاوت است؟', answer:'درخشان'}
+  ]},
+  { id:8, title:'اعضای بدن', items:[
+    {emoji:'✋', prompt:'این عضو چیه؟', answer:'دست'},
+    {emoji:'👣', prompt:'این عضو چیه؟', answer:'پا'},
+    {emoji:'👁️', prompt:'این عضو چیه؟', answer:'چشم'},
+    {emoji:'👂', prompt:'این عضو چیه؟', answer:'گوش'},
+    {emoji:'👃', prompt:'این عضو چیه؟', answer:'بینی'}
+  ]},
+  { id:9, title:'جهت‌ها', items:[
+    {emoji:'⬅️➡️', prompt:'جعبه سمت چپ را انتخاب کن (بنویس: چپ)', answer:'چپ'},
+    {emoji:'⬆️⬇️', prompt:'توپ بالایی را انتخاب کن (بنویس: بالا)', answer:'بالا'},
+    {emoji:'↖️', prompt:'موش کجاست؟ بنویس: چپ پایین', answer:'چپ پایین'},
+    {emoji:'➡️', prompt:'این جهت چیست؟', answer:'راست'},
+    {emoji:'⬇️', prompt:'این جهت چیست؟', answer:'پایین'}
+  ]},
+  { id:10, title:'حروف هم‌صدا', items:[
+    {emoji:'🐍', prompt:'این با چه حرفی شروع می‌شود؟', answer:'س'},
+    {emoji:'🐁', prompt:'این با چه حرفی شروع می‌شود؟', answer:'م'},
+    {emoji:'🍐', prompt:'این با چه حرفی شروع می‌شود؟', answer:'گ'}, // گلابی -> گ
+    {emoji:'🐶', prompt:'این با چه حرفی شروع می‌شود؟', answer:'س'}, // سگ -> س
+    {emoji:'🐿️', prompt:'این با چه حرفی شروع می‌شود؟', answer:'س'} // سنجاب -> س
+  ]},
+  { id:11, title:'مشاغل', items:[
+    {emoji:'👩‍⚕️', prompt:'این شغل چیست؟', answer:'پزشک'},
+    {emoji:'👨‍🚒', prompt:'این شغل چیست؟', answer:'آتش\u200cنشان'},
+    {emoji:'👩‍🏫', prompt:'این شغل چیست؟', answer:'معلم'},
+    {emoji:'👨‍🌾', prompt:'این شغل چیست؟', answer:'کشاورز'},
+    {emoji:'👨‍✈️', prompt:'این شغل چیست؟', answer:'خلبان'}
+  ]},
+  { id:12, title:'املای هم‌صدا', items:[
+    {emoji:'🐍', prompt:'کلمهٔ تصویر را بنویس', answer:'سوسمار'},
+    {emoji:'🐁', prompt:'کلمهٔ تصویر را بنویس', answer:'موش'},
+    {emoji:'🐶', prompt:'کلمهٔ تصویر را بنویس', answer:'سگ'},
+    {emoji:'🍊', prompt:'کلمهٔ تصویر را بنویس', answer:'پرتقال'},
+    {emoji:'🍎', prompt:'کلمهٔ تصویر را بنویس', answer:'سیب'}
+  ]},
+  { id:13, title:'املای دشوار', items:[
+    {emoji:'🏫', prompt:'کلمهٔ تصویر را بنویس', answer:'مدرسه'},
+    {emoji:'📚', prompt:'کلمهٔ تصویر را بنویس', answer:'کتابخانه'},
+    {emoji:'🚲', prompt:'کلمهٔ تصویر را بنویس', answer:'دوچرخه'},
+    {emoji:'🎓', prompt:'کلمهٔ تصویر را بنویس', answer:'فارغ\u200cالتحصیل'},
+    {emoji:'🧭', prompt:'کلمهٔ تصویر را بنویس', answer:'جهت\u200cیابی'}
+  ]},
+  { id:14, title:'خانواده', items:[
+    {emoji:'👨‍👩‍👧', prompt:'این افراد چه کسانی هستند؟', answer:'پدر و مادر'},
+    {emoji:'👧👦', prompt:'این‌ها چه کسانی هستند؟', answer:'خواهر و برادر'},
+    {emoji:'👨‍🦱', prompt:'این فرد چه نسبتی دارد؟', answer:'عمو'},
+    {emoji:'👩‍🦰', prompt:'این فرد چه نسبتی دارد؟', answer:'عمه'},
+    {emoji:'🐶', prompt:'این در خانه چه نقشی دارد؟', answer:'حیوان خانگی'}
+  ]},
+  { id:15, title:'اعداد و زندگی', items:[
+    {emoji:'✋', prompt:'این دست چند تا انگشت دارد؟', answer:'۵'},
+    {emoji:'👣', prompt:'این پا چند تا انگشت دارد؟', answer:'۵'},
+    {emoji:'🍎🍎🍎', prompt:'چند سیب هست؟', answer:'۳'},
+    {emoji:'🕖', prompt:'عقربه روی چه عدد است؟', answer:'۷'},
+    {emoji:'🔢', prompt:'عدد بعدی چیست؟ (مثال: 1,2,3, ?)', answer:'4'}
+  ]},
+  { id:16, title:'جانوران', items:[
+    {emoji:'🐱', prompt:'این حیوان چیست؟', answer:'گربه'},
+    {emoji:'🐶', prompt:'این حیوان چیست؟', answer:'سگ'},
+    {emoji:'🐦', prompt:'این حیوان چیست؟', answer:'گنجشک'},
+    {emoji:'🐮', prompt:'این حیوان چیست؟', answer:'گاو'},
+    {emoji:'🦁', prompt:'این حیوان چیست؟', answer:'شیر'}
+  ]}
+];
+
+// ---------- helper functions ----------
+const $ = sel => document.querySelector(sel);
+const $$ = sel => Array.from(document.querySelectorAll(sel));
+
+// normalize Persian string lightly: trim, collapse spaces, toLowerCase
+function normalizePersian(str){
+  if(!str) return '';
+  let s = String(str).trim().replace(/\u200C/g,'').replace(/\s+/g,' ').toLowerCase();
+  // map arabic variants (optional)
+  s = s.replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/ؤ/g,'و').replace(/إ|أ/g,'ا');
+  return s;
+}
+
+// simple star animation and audio using WebAudio API
+const AudioKit = (() => {
+  const ctx = new (window.AudioContext||window.webkitAudioContext)();
+  function tone(freq, time=0.12, type='sine'){
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = type; o.frequency.value = freq;
+    o.connect(g); g.connect(ctx.destination);
+    g.gain.value = 0.0001;
+    const now = ctx.currentTime;
+    g.gain.exponentialRampToValueAtTime(0.12, now + 0.01);
+    o.start(now);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + time);
+    o.stop(now + time + 0.02);
+  }
+  return {tone};
+})();
+
+// ---------- اپلیکیشن ----------
+let state = {
+  sectionIndex: 0,
+  stageIndex: 0,
+  starsInSection: 0,
+  totalStars: 0,
+  answeredCorrect: {} // key 's_i' -> boolean
+};
+
+const sectionTitleEl = $('#sectionTitle');
+const stageCountEl = $('#stageCount');
+const stageImageEl = $('#stageImage');
+const promptTextEl = $('#promptText');
+const hintEl = $('#stageHint');
+const letterGridEl = $('#letterGrid');
+const realInput = $('#realInput');
+const feedbackEl = $('#feedback');
+const starEls = [$('#star1'),$('#star2'),$('#star3')];
+const totalStarsBadge = $('#totalStars');
+const sectionsEl = $('#sections');
+
+function renderSectionsList(){
+  sectionsEl.innerHTML = '';
+  DATA.forEach((sec, idx) => {
+    const div = document.createElement('div');
+    div.className='section-item'+(idx===state.sectionIndex?' active':'');
+    div.innerHTML = `<div style="font-size:20px">${sec.items[0].emoji}</div><div style="flex:1"><strong>${sec.title}</strong><div class="subtitle">مرحله ${state.stageIndex+1} / ${sec.items.length}</div></div>`;
+    div.addEventListener('click', ()=> {
+      state.sectionIndex = idx;
+      state.stageIndex = 0;
+      state.starsInSection = 0;
+      render();
+    });
+    sectionsEl.appendChild(div);
+  });
+}
+
+function currentItem(){
+  const sec = DATA[state.sectionIndex];
+  return sec.items[state.stageIndex];
+}
+
+function render(){
+  renderSectionsList();
+  const sec = DATA[state.sectionIndex];
+  const item = currentItem();
+  sectionTitleEl.textContent = `بخش: ${sec.title}`;
+  stageCountEl.textContent = `مرحله ${state.stageIndex+1} از ${sec.items.length}`;
+  stageImageEl.textContent = item.emoji;
+  promptTextEl.textContent = item.prompt;
+  // prepare letter grid using answer length
+  const answer = normalizePersian(item.answer);
+  // for numbers or short answers, create boxes accordingly
+  const chars = Array.from(answer);
+  letterGridEl.innerHTML = '';
+  chars.forEach((ch, i) => {
+    const box = document.createElement('div');
+    box.className = 'letter-box';
+    box.dataset.index = i;
+    box.setAttribute('aria-label','حرف '+(i+1));
+    letterGridEl.appendChild(box);
+  });
+  // clear input and feedback
+  realInput.value = '';
+  feedbackEl.className = 'feedback';
+  feedbackEl.textContent = 'پاسخ را وارد کن و بررسی را بزن.';
+  updateStarsDisplay();
+  updateTotalStars();
+  // focus virtual input capture
+  // attach keyboard listener for Persian typing
+  realInput.focus();
+  // ensure next button disabled initially (until correct)
+  $('#nextStage').disabled = true;
+}
+
+function updateStarsDisplay(){
+  // show starsInSection
+  const n = Math.min(3, state.starsInSection);
+  starEls.forEach((el,i)=>{
+    el.textContent = i < n ? '★' : '☆';
+    el.style.background = i < n ? 'linear-gradient(90deg,var(--star),#ffd27a)' : '#fff';
+  });
+}
+
+function updateTotalStars(){
+  totalStarsBadge.textContent = `ستاره‌ها: ${state.totalStars}`;
+}
+
+// when user types in realInput, reflect into boxes (auto-fill)
+realInput.addEventListener('input', (e) => {
+  const val = e.target.value;
+  const ans = normalizePersian(currentItem().answer);
+  // disallow longer input than answer length
+  const trimmed = val.slice(0, ans.length);
+  if(trimmed !== val) realInput.value = trimmed;
+  const letters = Array.from(trimmed);
+  const boxes = Array.from(letterGridEl.children);
+  boxes.forEach((b, i) => {
+    b.textContent = letters[i] || '';
+    b.classList.toggle('active', !!letters[i]);
+  });
+});
+
+
+// map physical keyboard events to real input for convenience (mobile uses real keyboard)
+document.addEventListener('keydown', (e) => {
+  // focus invisible input so mobile shows keyboard
+  if(document.activeElement !== realInput) realInput.focus();
+});
+
+// check answer
+$('#checkBtn').addEventListener('click', ()=> {
+  const user = normalizePersian(realInput.value);
+  const correct = normalizePersian(currentItem().answer);
+  if(user.length === 0){
+    feedbackEl.className='feedback wrong';
+    feedbackEl.textContent='لطفاً پاسخ را وارد کن.';
+    return;
+  }
+  if(user === correct){
+    // success
+    feedbackEl.className='feedback success';
+    feedbackEl.textContent='آفرین! پاسخ درست است ⭐';
+    AudioKit.tone(880,0.12); AudioKit.tone(660,0.12);
+    // mark correct
+    const key = `${state.sectionIndex}_${state.stageIndex}`;
+    if(!state.answeredCorrect[key]){
+      state.answeredCorrect[key] = true;
+      state.starsInSection = Math.min(3, state.starsInSection + 1);
+      state.totalStars += 1;
+    }
+    updateStarsDisplay();
+    updateTotalStars();
+    // allow next button
+    $('#nextStage').disabled = false;
+    // animate star briefly
+    animateStar();
+  } else {
+    feedbackEl.className='feedback wrong';
+    feedbackEl.textContent='اشتباه است. دوباره تلاش کن!';
+    AudioKit.tone(200,0.12);
+  }
+});
+
+// hint button: reveal first letter
+$('#hintBtn').addEventListener('click', ()=> {
+  const correct = normalizePersian(currentItem().answer);
+  if(!correct) return;
+  const first = correct[0] || '';
+  realInput.value = first;
+  realInput.dispatchEvent(new Event('input'));
+  feedbackEl.className='feedback';
+  feedbackEl.textContent='حرف اول پر شد — ادامه بده!';
+});
+
+// next stage
+$('#nextStage').addEventListener('click', ()=> {
+  // ensure current correct
+  const key = `${state.sectionIndex}_${state.stageIndex}`;
+  if(!state.answeredCorrect[key]){
+    feedbackEl.className='feedback wrong';
+    feedbackEl.textContent='ابتدا پاسخ درست را وارد کن تا مرحلهٔ بعد باز شود.';
+    return;
+  }
+  const sec = DATA[state.sectionIndex];
+  if(state.stageIndex < sec.items.length - 1){
+    state.stageIndex++;
+  } else {
+    // finished section -> go to next section
+    if(state.sectionIndex < DATA.length - 1){
+      state.sectionIndex++;
+      state.stageIndex = 0;
+      state.starsInSection = 0;
+    } else {
+      alert('تبریک! همهٔ بخش‌ها کامل شد — این فقط نسخهٔ نمایشی است.');
+    }
+  }
+  // reset next disabled until new correct
+  $('#nextStage').disabled = true;
+  render();
+});
+
+// prev
+$('#prevStage').addEventListener('click', ()=> {
+  if(state.stageIndex > 0){
+    state.stageIndex--;
+  } else if(state.sectionIndex > 0){
+    state.sectionIndex--;
+    state.stageIndex = Math.max(0, DATA[state.sectionIndex].items.length-1);
+  }
+  $('#nextStage').disabled = true;
+  render();
+});
+
+// reset
+$('#resetBtn').addEventListener('click', ()=> {
+  if(confirm('تمام پیشرفت پاک شود؟')) {
+    state = {sectionIndex:0,stageIndex:0,starsInSection:0,totalStars:0,answeredCorrect:{}};
+    render();
+  }
+});
+
+// show map (نمایش سریع بخش‌ها)
+$('#showMap').addEventListener('click', ()=> {
+  alert('نقشهٔ مراحل در تصویر تولید شده — این نمونه فقط عملکرد مرحله‌ای را نشان می‌دهد. برای تولید نقشهٔ تصویری جداگانه آماده‌ام.');
+});
+
+// quick star animation
+function animateStar(){
+  const el = $('.star');
+  if(!el) return;
+  el.animate([{transform:'scale(1)'},{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:500, easing:'ease-out'});
+}
+
+// initialize sections list and render
+render();
+
+// accessibility: focus real input on click of grid
+letterGridEl.addEventListener('click', ()=> realInput.focus());
+
+// try to focus invisible input to open mobile keyboard when page loaded
+setTimeout(()=> realInput.focus(), 400);
+
+</script>
+</body>
+</html>
